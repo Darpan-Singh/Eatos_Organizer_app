@@ -111,10 +111,10 @@ struct LoginView: View {
     private func login() {
         if username == "admin" && password == "admin123" {
             showError = false
-            // Store dummy token and organizer ID for now
+            // Store token using PreferencesManager
             // In production, these would come from API response
-            UserDefaults.standard.set("dummy_token_from_ios", forKey: "auth_token")
-            UserDefaults.standard.set("69133753c4145e1999997a40", forKey: "organizer_id")
+            PreferencesManager.shared.saveAuthToken("dummy_token_from_ios")
+            PreferencesManager.shared.setLoggedIn(true)
             isLoggedIn = true
         } else {
             showError = true

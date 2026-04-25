@@ -1,14 +1,15 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
-    namespace = "com.thrillathon.client"
+    namespace = "com.thrillathon.tenant"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.thrillathon.client"
+        applicationId = "com.thrillathon.tenant"
         minSdk = 24
         targetSdk = 36
         versionCode = 1
@@ -61,5 +62,5 @@ dependencies {
     implementation(project(":shared"))
     implementation ("com.squareup.okhttp3:okhttp:4.11.0")
     implementation ("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.1")
-
+    implementation(libs.kotlinx.serialization.json)
 }

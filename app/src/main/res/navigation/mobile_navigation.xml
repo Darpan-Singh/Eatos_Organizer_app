@@ -7,30 +7,30 @@
 
     <fragment
         android:id="@+id/navigation_event"
-        android:name="com.thrillathon.client.ui.events.EventFragment"
+        android:name="com.thrillathon.tenant.ui.users.UserFragment"
         android:label="@string/events"
-        tools:layout="@layout/fragment_event" />
+        tools:layout="@layout/fragment_user" />
     <fragment
         android:id="@+id/navigation_home"
-        android:name="com.thrillathon.client.ui.organiser.OrganiserFragment"
+        android:name="com.thrillathon.tenant.ui.organiser.OrganiserFragment"
         android:label="@string/title_home"
         tools:layout="@layout/fragment_organiser" />
 
     <fragment
         android:id="@+id/navigation_dashboard"
-        android:name="com.thrillathon.client.ui.dashboard.DashboardFragment"
+        android:name="com.thrillathon.tenant.ui.dashboard.DashboardFragment"
         android:label="@string/title_dashboard"
         tools:layout="@layout/fragment_dashboard" />
 
     <fragment
         android:id="@+id/navigation_notifications"
-        android:name="com.thrillathon.client.ui.notifications.NotificationsFragment"
+        android:name="com.thrillathon.tenant.ui.notifications.NotificationsFragment"
         android:label="@string/title_notifications"
         tools:layout="@layout/fragment_notifications" />
 
     <fragment
         android:id="@+id/navigation_settings"
-        android:name="com.thrillathon.client.ui.SettingsFragment"
+        android:name="com.thrillathon.tenant.ui.settings.SettingsFragment"
         android:label="@string/title_notifications"
         tools:layout="@layout/fragment_settings" />
 

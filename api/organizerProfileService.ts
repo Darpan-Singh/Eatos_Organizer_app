@@ -1,6 +1,7 @@
 import axios from 'axios';
 
-const BASE_URL = 'https://backendmongo-tau.vercel.app';
+const BASE_URL = ApiConstants.BASE_URL;
+
 
 /**
  * Fetch organizer profile details.

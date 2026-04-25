@@ -70,16 +70,16 @@ struct EventListView: View {
         isLoading = true
         errorMessage = nil
         
-        // Get organizer ID from UserDefaults
-        guard let organizerId = UserDefaults.standard.string(forKey: "organizer_id") else {
-            errorMessage = "Organizer ID not found. Please sign in again."
+        // Get auth token from PreferencesManager
+        guard let authToken = PreferencesManager.shared.getAuthToken() else {
+            errorMessage = "Not authenticated. Please sign in again."
             isLoading = false
             return
         }
         
         Task {
             do {
-                let repository = EventRepository(organizerId: organizerId)
+                let repository = EventRepository(token: authToken)
                 let fetchedEvents = try await repository.getEvents()
                 
                 await MainActor.run {

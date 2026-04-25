@@ -1,5 +1,4 @@
 import org.gradle.api.JavaVersion
-import java.io.Serializable
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
@@ -48,7 +47,7 @@ kotlin {
 }
 
 android {
-    namespace = "com.thrillathon.client.shared"
+    namespace = "com.thrillathon.tenant.shared"
     compileSdk = 36
     defaultConfig {
         minSdk = 24

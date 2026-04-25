@@ -1,6 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Whoopie — base application theme -->
-    <style name="Theme.Client" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+    <style name="Theme.tenant" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <!-- Brand primary -->
         <item name="colorPrimary">@color/whoopie_primary</item>
         <item name="colorPrimaryVariant">@color/whoopie_primary_dark</item>

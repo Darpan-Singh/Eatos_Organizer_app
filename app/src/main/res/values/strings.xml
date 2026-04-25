@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Whoopie</string>
+    <string name="app_name">Restro</string>
     <string name="title_home">Account</string>
     <string name="title_dashboard">Check-In</string>
     <string name="title_notifications">Alerts</string>
@@ -27,6 +27,15 @@
     <string name="label_event_location">Location</string>
     <string name="label_event_status">Status</string>
     <string name="label_event_description">Description</string>
+    <string name="verification_photos_title">Verification &amp; Photos</string>
+    <string name="phone_number_hint">Phone Number</string>
+    <string name="btn_camera">Camera</string>
+    <string name="btn_upload">Upload</string>
+    <string name="image_review_desc">Review Image</string>
+    <string name="btn_get_otp">Get OTP</string>
+    <string name="otp_hint">Enter OTP</string>
+    <string name="btn_verify_otp">Verify OTP</string>
+    <string name="status_verified">Verified</string>
 
     <!-- Dashboard -->
     <string name="checkin_position_face">Position your face within the frame</string>
@@ -39,4 +48,18 @@
     <string name="events">Events</string>
     <string name="settings">Settings</string>
     <string name="profile">Profile</string>
+    <string name="add_new_guest">Add New Guest</string>
+    <string name="no_events_found">No events found</string>
+    <string name="guest_name">Guest Name</string>
+    <string name="label_visits">Visits</string>
+    <string name="type">Type</string>
+    <string name="dash">—</string>
+    <string name="contact_information">Contact Information</string>
+    <string name="email">Email</string>
+    <string name="plan">Plan</string>
+    <string name="phone">Phone</string>
+    <string name="account_information">Account Information</string>
+    <string name="tenant_id">Tenant ID</string>
+    <string name="failed_to_load_organizer_data">Failed to load organizer data</string>
+    <string name="full_name">Full Name</string>
 </resources>

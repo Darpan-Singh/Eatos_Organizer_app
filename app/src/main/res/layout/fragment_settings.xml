@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="@color/whoopie_bg"
-    tools:context=".ui.SettingsFragment">
+    tools:context=".screen.SettingsFragment">
 
     <!-- Title -->
     <TextView
