@@ -24,7 +24,8 @@ class UserFragment : Fragment() {
     private val TAG = "UserFragment"
     private lateinit var recyclerView: RecyclerView
     private lateinit var progressBar: ProgressBar
-    private lateinit var emptyView: TextView
+    private lateinit var emptyView: View
+    private lateinit var tvEmptyText: TextView
     private lateinit var addGuestButton: Button
     private lateinit var preferencesManager: PreferencesManager
 
@@ -38,6 +39,7 @@ class UserFragment : Fragment() {
         recyclerView = view.findViewById(R.id.eventRecycler)
         progressBar = view.findViewById(R.id.progressBar)
         emptyView = view.findViewById(R.id.emptyView)
+        tvEmptyText = view.findViewById(R.id.tvEmptyText)
         addGuestButton = view.findViewById(R.id.addnewpeople)
 
         recyclerView.layoutManager = LinearLayoutManager(requireContext())
@@ -96,7 +98,7 @@ class UserFragment : Fragment() {
                     if (isAdded) {
                         progressBar.visibility = View.GONE
                         Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
-                        emptyView.text = message
+                        tvEmptyText.text = message
                         emptyView.visibility = View.VISIBLE
                     }
                 }

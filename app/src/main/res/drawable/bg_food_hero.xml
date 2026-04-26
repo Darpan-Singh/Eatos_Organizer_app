@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Warm restaurant food-backdrop gradient.
+    To use a real food photo: add img_food_bg.webp (or .png) to res/drawable/
+    and change the ImageView src from @drawable/bg_food_hero to @drawable/img_food_bg.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Warm dark-amber gradient base — evokes candlelit restaurant warmth -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="linear"
+                android:angle="135"
+                android:startColor="#1C0303"
+                android:centerColor="#6B1212"
+                android:endColor="#8B3A00" />
+        </shape>
+    </item>
+    <!-- Subtle warm glow at centre — suggests a plated dish under warm light -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="80%"
+                android:startColor="#33C8831A"
+                android:endColor="#00000000" />
+        </shape>
+    </item>
+</layer-list>

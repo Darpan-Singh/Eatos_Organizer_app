@@ -21,50 +21,131 @@
             android:padding="16dp"
             android:paddingBottom="100dp">
 
-            <!-- Header / Name Card -->
+            <!-- ── PROFILE CARD ──────────────────────────────────────── -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:cardCornerRadius="16dp"
-                app:cardElevation="0dp"
-                app:strokeWidth="1dp"
-                app:strokeColor="@color/whoopie_divider"
+                app:cardElevation="2dp"
+                app:strokeWidth="0dp"
                 android:layout_marginBottom="16dp">
 
-                <RelativeLayout
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:padding="20dp"
+                    android:orientation="vertical"
                     android:background="@color/whoopie_surface">
 
-                    <TextView
-                        android:id="@+id/tvName"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentStart="true"
-                        android:layout_toStartOf="@id/tvStatus"
-                        android:layout_marginEnd="12dp"
-                        android:text="@string/organizer_name"
-                        android:textColor="@color/whoopie_text_primary"
-                        android:textSize="24sp"
-                        android:textStyle="bold" />
+                    <!-- Banner -->
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="140dp">
 
-                    <TextView
-                        android:id="@+id/tvStatus"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentEnd="true"
-                        android:layout_alignParentTop="true"
-                        android:paddingHorizontal="12dp"
-                        android:paddingVertical="4dp"
-                        android:text="@string/active"
-                        android:textColor="@color/whoopie_success"
-                        android:textSize="12sp"
-                        android:textStyle="bold"
-                        android:letterSpacing="0.1"
-                        android:background="@drawable/bg_status_active" />
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:src="@drawable/img_dish_banner2"
+                            android:scaleType="centerCrop"
+                            android:contentDescription="@null" />
 
-                </RelativeLayout>
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/bg_hero_scrim" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:orientation="vertical"
+                            android:gravity="bottom"
+                            android:paddingHorizontal="20dp"
+                            android:paddingBottom="16dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="ORGANISER PROFILE"
+                                android:textColor="#CCFFFFFF"
+                                android:textSize="11sp"
+                                android:textStyle="bold"
+                                android:letterSpacing="0.1" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Your account overview"
+                                android:textColor="#80FFFFFF"
+                                android:textSize="12sp"
+                                android:layout_marginTop="2dp" />
+
+                        </LinearLayout>
+                    </FrameLayout>
+
+                    <!-- Profile row: avatar + name + status -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:padding="20dp">
+
+                        <!-- Avatar circle -->
+                        <FrameLayout
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:background="@drawable/bg_avatar_circle"
+                            android:layout_marginEnd="16dp">
+
+                            <ImageView
+                                android:layout_width="28dp"
+                                android:layout_height="28dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_person"
+                                app:tint="@color/whoopie_primary"
+                                android:contentDescription="@null" />
+                        </FrameLayout>
+
+                        <!-- Name + role -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvName"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/organizer_name"
+                                android:textColor="@color/whoopie_text_primary"
+                                android:textSize="20sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Restaurant Organiser"
+                                android:textColor="@color/whoopie_text_secondary"
+                                android:textSize="13sp"
+                                android:layout_marginTop="2dp" />
+                        </LinearLayout>
+
+                        <!-- Status badge -->
+                        <TextView
+                            android:id="@+id/tvStatus"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="6dp"
+                            android:text="@string/active"
+                            android:textColor="@color/whoopie_success"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            android:letterSpacing="0.08"
+                            android:background="@drawable/bg_status_active" />
+
+                    </LinearLayout>
+                </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <!-- Error Message -->
@@ -80,7 +161,7 @@
                 android:visibility="gone"
                 android:layout_marginBottom="16dp" />
 
-            <!-- Stats Row -->
+            <!-- ── STATS ROW ──────────────────────────────────────────── -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -102,9 +183,17 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="12dp"
+                        android:padding="16dp"
                         android:gravity="center"
                         android:background="@color/whoopie_surface">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:src="@drawable/ic_restaurant"
+                            app:tint="@color/whoopie_primary"
+                            android:layout_marginBottom="8dp"
+                            android:contentDescription="@null" />
 
                         <TextView
                             android:id="@+id/tvType"
@@ -112,15 +201,16 @@
                             android:layout_height="wrap_content"
                             android:text="@string/dash"
                             android:textColor="@color/whoopie_primary"
-                            android:textSize="14sp"
+                            android:textSize="15sp"
                             android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/type"
-                            android:textColor="#0288D1"
-                            android:textSize="11sp" />
+                            android:textColor="@color/whoopie_text_accent"
+                            android:textSize="11sp"
+                            android:layout_marginTop="2dp" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
@@ -138,9 +228,17 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="12dp"
+                        android:padding="16dp"
                         android:gravity="center"
                         android:background="@color/whoopie_surface">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:src="@drawable/ic_badge"
+                            app:tint="@color/whoopie_gold"
+                            android:layout_marginBottom="8dp"
+                            android:contentDescription="@null" />
 
                         <TextView
                             android:id="@+id/tvPlan"
@@ -148,20 +246,21 @@
                             android:layout_height="wrap_content"
                             android:text="@string/dash"
                             android:textColor="@color/whoopie_success"
-                            android:textSize="14sp"
+                            android:textSize="15sp"
                             android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/plan"
-                            android:textColor="#0288D1"
-                            android:textSize="11sp" />
+                            android:textColor="@color/whoopie_text_accent"
+                            android:textSize="11sp"
+                            android:layout_marginTop="2dp" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
 
-            <!-- Contact Details Section -->
+            <!-- ── CONTACT INFORMATION ───────────────────────────────── -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -169,7 +268,7 @@
                 android:letterSpacing="0.1"
                 android:text="@string/contact_information"
                 android:textAllCaps="true"
-                android:textColor="#0288D1"
+                android:textColor="@color/whoopie_text_accent"
                 android:textSize="11sp" />
 
             <com.google.android.material.card.MaterialCardView
@@ -188,59 +287,111 @@
                     android:padding="16dp"
                     android:background="@color/whoopie_surface">
 
-                    <!-- Email -->
+                    <!-- Email row -->
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:orientation="horizontal">
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="16dp">
 
-                        <TextView
-                            android:layout_width="wrap_content"
+                        <FrameLayout
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/bg_avatar_circle"
+                            android:layout_marginEnd="12dp">
+                            <ImageView
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_email"
+                                app:tint="@color/whoopie_primary"
+                                android:contentDescription="@null" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:text="@string/email"
-                            android:textAllCaps="true"
-                            android:textColor="#0288D1"
-                            android:textSize="11sp" />
+                            android:layout_weight="1"
+                            android:orientation="vertical">
 
-                        <TextView
-                            android:id="@+id/tvEmail"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginBottom="12dp"
-                            android:gravity="center"
-                            android:text="@string/dash"
-                            android:textColor="@color/whoopie_text_secondary" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/email"
+                                android:textAllCaps="true"
+                                android:textColor="@color/whoopie_text_accent"
+                                android:textSize="10sp"
+                                android:letterSpacing="0.08" />
 
+                            <TextView
+                                android:id="@+id/tvEmail"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/dash"
+                                android:textColor="@color/whoopie_text_primary"
+                                android:textSize="14sp"
+                                android:layout_marginTop="2dp" />
+                        </LinearLayout>
                     </LinearLayout>
 
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/whoopie_divider"
+                        android:layout_marginBottom="16dp" />
+
+                    <!-- Phone row -->
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:orientation="horizontal">
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/phone"
-                            android:textAllCaps="true"
-                            android:textColor="#0288D1"
-                            android:textSize="11sp" />
+                        <FrameLayout
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/bg_avatar_circle"
+                            android:layout_marginEnd="12dp">
+                            <ImageView
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_phone"
+                                app:tint="@color/whoopie_primary"
+                                android:contentDescription="@null" />
+                        </FrameLayout>
 
-                        <TextView
-                            android:id="@+id/tvPhone"
-                            android:layout_width="match_parent"
+                        <LinearLayout
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:text="@string/dash"
-                            android:textColor="@color/whoopie_text_secondary" />
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/phone"
+                                android:textAllCaps="true"
+                                android:textColor="@color/whoopie_text_accent"
+                                android:textSize="10sp"
+                                android:letterSpacing="0.08" />
+
+                            <TextView
+                                android:id="@+id/tvPhone"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/dash"
+                                android:textColor="@color/whoopie_text_primary"
+                                android:textSize="14sp"
+                                android:layout_marginTop="2dp" />
+                        </LinearLayout>
                     </LinearLayout>
-
-                    <!-- Phone -->
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Account Information Section -->
+            <!-- ── ACCOUNT INFORMATION ───────────────────────────────── -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -248,7 +399,7 @@
                 android:letterSpacing="0.1"
                 android:text="@string/account_information"
                 android:textAllCaps="true"
-                android:textColor="#0288D1"
+                android:textColor="@color/whoopie_text_accent"
                 android:textSize="11sp" />
 
             <com.google.android.material.card.MaterialCardView
@@ -265,25 +416,48 @@
                     android:layout_height="wrap_content"
                     android:background="@color/whoopie_surface"
                     android:orientation="horizontal"
+                    android:gravity="center_vertical"
                     android:padding="16dp">
 
-                    <!-- Tenant ID -->
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/tenant_id"
-                        android:textAllCaps="true"
-                        android:textColor="#0288D1"
-                        android:textSize="11sp" />
+                    <FrameLayout
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:background="@drawable/bg_avatar_circle"
+                        android:layout_marginEnd="12dp">
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_badge"
+                            app:tint="@color/whoopie_primary"
+                            android:contentDescription="@null" />
+                    </FrameLayout>
 
-                    <TextView
-                        android:id="@+id/tvTenantId"
-                        android:layout_width="match_parent"
+                    <LinearLayout
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:fontFamily="monospace"
-                        android:gravity="center"
-                        android:text="@string/dash"
-                        android:textColor="@color/whoopie_text_accent" />
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/tenant_id"
+                            android:textAllCaps="true"
+                            android:textColor="@color/whoopie_text_accent"
+                            android:textSize="10sp"
+                            android:letterSpacing="0.08" />
+
+                        <TextView
+                            android:id="@+id/tvTenantId"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="monospace"
+                            android:text="@string/dash"
+                            android:textColor="@color/whoopie_text_primary"
+                            android:textSize="13sp"
+                            android:layout_marginTop="2dp" />
+                    </LinearLayout>
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>

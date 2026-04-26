@@ -4,159 +4,217 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/whoopie_bg"
+    android:background="@color/whoopie_primary"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:gravity="center"
-        android:padding="32dp"
-        android:minHeight="640dp">
+        android:layout_height="match_parent"
+        android:orientation="vertical">
 
-        <!-- Top spacer -->
-        <View
+        <!-- ── FOOD HERO ──────────────────────────────────────────── -->
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
+            android:layout_height="280dp">
 
-        <!-- Brand mark -->
-        <TextView
-            android:layout_width="64dp"
-            android:layout_height="64dp"
-            android:text="W"
-            android:textColor="@color/white"
-            android:textSize="28sp"
-            android:textStyle="bold"
-            android:gravity="center"
-            android:background="@drawable/bg_brand_mark"
-            android:layout_marginBottom="20dp" />
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/img_food_bg"
+                android:scaleType="centerCrop"
+                android:contentDescription="@null" />
 
-        <!-- App name -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Restro"
-            android:textColor="@color/whoopie_text_primary"
-            android:textSize="34sp"
-            android:textStyle="bold"
-            android:letterSpacing="0.02"
-            android:layout_marginBottom="6dp" />
-
-        <!-- Tagline -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/login_tagline"
-            android:textColor="@color/whoopie_text_secondary"
-            android:textSize="14sp"
-            android:gravity="center"
-            android:layout_marginBottom="8dp" />
-
-        <!-- Portal label -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/login_portal_label"
-            android:textColor="@color/whoopie_primary"
-            android:textSize="11sp"
-            android:textStyle="bold"
-            android:letterSpacing="0.12"
-            android:layout_marginBottom="40dp" />
-
-        <!-- Form card -->
-        <androidx.cardview.widget.CardView
-            xmlns:card_view="http://schemas.android.com/apk/res-auto"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            card_view:cardCornerRadius="16dp"
-            card_view:cardElevation="0dp"
-            card_view:cardBackgroundColor="@color/whoopie_card">
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_hero_scrim" />
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:orientation="vertical"
-                android:padding="24dp">
-
-                <com.google.android.material.textfield.TextInputLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="Username"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                    app:boxStrokeColor="@color/whoopie_divider"
-                    app:boxBackgroundColor="@color/whoopie_surface"
-                    app:hintTextColor="@color/whoopie_text_secondary"
-                    android:layout_marginBottom="16dp">
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/etUsername"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:inputType="text"
-                        android:textColor="@color/whoopie_text_primary"
-                        android:textColorHint="@color/whoopie_text_muted" />
-                </com.google.android.material.textfield.TextInputLayout>
-
-                <com.google.android.material.textfield.TextInputLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="Password"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                    app:boxStrokeColor="@color/whoopie_divider"
-                    app:boxBackgroundColor="@color/whoopie_surface"
-                    app:hintTextColor="@color/whoopie_text_secondary"
-                    app:passwordToggleEnabled="true"
-                    android:layout_marginBottom="8dp">
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/etPassword"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:inputType="textPassword"
-                        android:textColor="@color/whoopie_text_primary"
-                        android:textColorHint="@color/whoopie_text_muted" />
-                </com.google.android.material.textfield.TextInputLayout>
+                android:gravity="center"
+                android:paddingHorizontal="32dp">
 
                 <TextView
-                    android:id="@+id/tvError"
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
+                    android:text="R"
+                    android:textColor="@color/white"
+                    android:textSize="32sp"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:background="@drawable/bg_brand_mark_light"
+                    android:layout_marginBottom="20dp" />
+
+                <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/login_error"
-                    android:textColor="@color/whoopie_error"
-                    android:textSize="13sp"
-                    android:visibility="gone"
-                    android:layout_marginBottom="12dp" />
-
-                <Button
-                    android:id="@+id/btnLogin"
-                    android:layout_width="match_parent"
-                    android:layout_height="52dp"
-                    android:text="@string/login_button"
-                    android:textSize="15sp"
+                    android:text="Restro"
+                    android:textColor="@color/white"
+                    android:textSize="38sp"
                     android:textStyle="bold"
-                    android:letterSpacing="0.05"
-                    android:backgroundTint="@color/whoopie_primary"
-                    android:layout_marginTop="8dp" />
+                    android:letterSpacing="0.02"
+                    android:layout_marginBottom="6dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/login_tagline"
+                    android:textColor="#CCFFFFFF"
+                    android:textSize="13sp"
+                    android:gravity="center" />
 
             </LinearLayout>
-        </androidx.cardview.widget.CardView>
+        </FrameLayout>
 
-        <!-- Bottom spacer -->
-        <View
+        <!-- ── WHITE FORM CARD ─────────────────────────────────────── -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="1" />
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:background="@drawable/bg_bottom_sheet"
+            android:paddingHorizontal="28dp"
+            android:paddingTop="32dp"
+            android:paddingBottom="32dp">
 
-        <!-- Powered-by footer -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Powered by Whoopie · Facial Ticketing Platform"
-            android:textColor="@color/whoopie_text_muted"
-            android:textSize="11sp"
-            android:layout_marginTop="24dp" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/login_portal_label"
+                android:textColor="@color/whoopie_primary"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.12"
+                android:layout_marginBottom="6dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/welcome_back"
+                android:textColor="@color/whoopie_text_primary"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="4dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/sign_in_subtitle"
+                android:textColor="@color/whoopie_text_secondary"
+                android:textSize="13sp"
+                android:layout_marginBottom="28dp" />
+
+            <!-- Username with icon -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Username or Email"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                app:startIconDrawable="@drawable/ic_person"
+                app:startIconTint="@color/whoopie_text_muted"
+                app:boxStrokeColor="@color/whoopie_divider"
+                app:boxBackgroundColor="@color/whoopie_surface"
+                app:hintTextColor="@color/whoopie_text_secondary"
+                android:layout_marginBottom="16dp">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etUsername"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text"
+                    android:textColor="@color/whoopie_text_primary"
+                    android:textColorHint="@color/whoopie_text_muted" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Password with icon -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Password"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                app:startIconDrawable="@drawable/ic_lock"
+                app:startIconTint="@color/whoopie_text_muted"
+                app:boxStrokeColor="@color/whoopie_divider"
+                app:boxBackgroundColor="@color/whoopie_surface"
+                app:hintTextColor="@color/whoopie_text_secondary"
+                app:passwordToggleEnabled="true"
+                android:layout_marginBottom="4dp">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etPassword"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textPassword"
+                    android:textColor="@color/whoopie_text_primary"
+                    android:textColorHint="@color/whoopie_text_muted" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Forgot password link -->
+            <Button
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:text="@string/forgot_password"
+                android:textColor="@color/whoopie_text_secondary"
+                android:textSize="12sp"
+                android:minHeight="0dp"
+                android:paddingHorizontal="0dp"
+                android:paddingVertical="6dp"
+                android:layout_marginBottom="4dp" />
+
+            <!-- Inline error -->
+            <TextView
+                android:id="@+id/tvError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/login_error"
+                android:textColor="@color/whoopie_error"
+                android:textSize="13sp"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="10dp"
+                android:background="@color/whoopie_error_bg"
+                android:visibility="gone"
+                android:layout_marginBottom="8dp" />
+
+            <!-- Sign in button -->
+            <Button
+                android:id="@+id/btnLogin"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="@string/login_button"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.05"
+                android:textColor="@color/white"
+                android:backgroundTint="@color/whoopie_primary"
+                android:layout_marginTop="8dp" />
+
+            <!-- Spacer -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <!-- Divider above footer -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/whoopie_divider"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Footer -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Powered by Whoopie · Facial Ticketing Platform"
+                android:textColor="@color/whoopie_text_muted"
+                android:textSize="11sp"
+                android:gravity="center" />
+
+        </LinearLayout>
 
     </LinearLayout>
 
